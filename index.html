@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TrekHome - Tu tienda de confianza para productos de trekking, bastones, calzado y equipamiento outdoor en Córdoba, Argentina.">
+  <title>TrekHome</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏔️</text></svg>">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M25 5L40 45H10L25 5Z" fill="#2D6A4F"/>
+            <path d="M25 15L35 40H15L25 15Z" fill="#1B4332"/>
+            <circle cx="25" cy="25" r="3" fill="#95D5B2"/>
+          </svg>
+        </div>
+        <span class="logo-text">Trek<span>Home</span></span>
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Inicio</a>
+        <a href="catalogo.html" class="nav-link">Catálogo</a>
+        <a href="contactanos.html" class="nav-link">Contacto</a>
+      </nav>
+      
+      <div class="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Carousel -->
+  <section class="hero">
+    <div class="hero-carousel">
+      <!-- Slide 1 -->
+      <div class="hero-slide active">
+        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1920&q=80" alt="Trekking en montañas" class="hero-image">
+      </div>
+      <!-- Slide 2 -->
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=1920&q=80" alt="Caminata outdoor" class="hero-image">
+      </div>
+      <!-- Slide 3 -->
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80" alt=" senderismo en naturaleza" class="hero-image">
+      </div>
+      <!-- Slide 4 -->
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=1920&q=80" alt="Montañas nevadas" class="hero-image">
+      </div>
+      <!-- Slide 5 -->
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1920&q=80" alt="Camping y trekking" class="hero-image">
+      </div>
+    </div>
+    
+    <div class="hero-content">
+      <span class="hero-badge">Desde 2015</span>
+      <h1 class="hero-title">
+        TrekHome
+        <span>Explora sin límites</span>
+      </h1>
+      <p class="hero-subtitle">
+        Tu destino especializado en equipamiento de trekking y outdoor. 
+        Encuentra los mejores productos para tus aventuras en las montañas de Córdoba.
+      </p>
+      <a href="catalogo.html" class="hero-cta">
+        Ver Catálogo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    
+    <!-- Carousel Indicators -->
+    <div class="hero-indicators">
+      <button class="indicator active" aria-label="Slide 1"></button>
+      <button class="indicator" aria-label="Slide 2"></button>
+      <button class="indicator" aria-label="Slide 3"></button>
+      <button class="indicator" aria-label="Slide 4"></button>
+      <button class="indicator" aria-label="Slide 5"></button>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrapper animate-on-scroll">
+          <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?w=800&q=80" alt="TrekHome Tienda" class="about-image">
+          <div class="about-image-accent"></div>
+        </div>
+        
+        <div class="about-content animate-on-scroll">
+          <span class="section-tag">Sobre Nosotros</span>
+          <h2 class="section-title">Pasión por la Aventura</h2>
+          <p class="about-text">
+            En TrekHome creemos que cada camino merece ser explorado. Desde 2015, 
+            nos dedicamos a proporcionar el mejor equipamiento de trekking a los 
+            amantes de la naturaleza en Córdoba y todo Argentina.
+          </p>
+          <p class="about-text">
+            Nuestra misión es acompañarte en cada aventura, ofreciendo productos 
+            de calidad que combinan rendimiento, durabilidad y diseño.
+          </p>
+          
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div class="about-feature-text">
+                <h4>Productos Certificados</h4>
+                <p>Calidad garantizada</p>
+              </div>
+            </div>
+            
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div class="about-feature-text">
+                <h4>Dos Sucursales</h4>
+                <p>En Córdoba capital</p>
+              </div>
+            </div>
+            
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div class="about-feature-text">
+                <h4>Precios Justos</h4>
+                <p>Mejor relación calidad</p>
+              </div>
+            </div>
+            
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+                </svg>
+              </div>
+              <div class="about-feature-text">
+                <h4>Asesoría Personalizada</h4>
+                <p>Expertos en outdoor</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History Section -->
+  <section class="history">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-tag">Nuestra Historia</span>
+        <h2 class="section-title">Más de una Década de Pasión</h2>
+        <p class="section-subtitle">
+          Descubrí cómo TrekHome se convirtió en el referente del equipamiento de trekking en Córdoba.
+        </p>
+      </div>
+      
+      <div class="history-timeline">
+        <div class="history-card animate-on-scroll">
+          <div class="history-year">2015</div>
+          <h3>Los Inicios</h3>
+          <p>Fundamos TrekHome con la visión de llevar equipamiento de calidad a los montañistas de la región.</p>
+        </div>
+        
+        <div class="history-card animate-on-scroll">
+          <div class="history-year">2018</div>
+          <h3>Primera Expansión</h3>
+          <p>Abrimos nuestra segunda sucursal en Av. Rivadavia, acercando nuestros productos a más clientes.</p>
+        </div>
+        
+        <div class="history-card animate-on-scroll">
+          <div class="history-year">2021</div>
+          <h3>Consolidación</h3>
+          <p>Ampliamos nuestro catálogo con las mejores marcas internacionales de equipamiento outdoor.</p>
+        </div>
+        
+        <div class="history-card animate-on-scroll">
+          <div class="history-year">2024</div>
+          <h3>Nueva Sucursal</h3>
+          <p>Inauguramos nuestra sede en Laprida, fortaleciendo nuestro compromiso con la comunidad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-tag">Qué Realizamos</span>
+        <h2 class="section-title">Más que una Tienda</h2>
+        <p class="section-subtitle">
+          En TrekHome te ofrecemos mucho más que productos: te brindamos una experiencia completa.
+        </p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </div>
+          <h3>Venta de Equipamiento</h3>
+          <p>Bastones de trekking, calzado especializado, mochilas, colchonetas y todo lo necesario para tu aventura.</p>
+        </div>
+        
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+          </div>
+          <h3>Asesoría Técnica</h3>
+          <p>Nuestro equipo te ayuda a elegir el equipo perfecto según tu nivel, destino y tipo de actividad.</p>
+        </div>
+        
+        <div class="service-card animate-on-scroll">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+            </svg>
+          </div>
+          <h3>Mantenimiento</h3>
+          <p>Servicio de mantenimiento y reparación de equipamiento para que tus equipos duren más tiempo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Banner -->
+  <section class="info-banner">
+    <div class="container">
+      <div class="info-banner-grid">
+        <div class="info-banner-item animate-on-scroll">
+          <div class="info-banner-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3>Horarios de Atención</h3>
+          <p>
+            <strong>Lunes a Viernes:</strong> 9:00 - 13:00 y 16:00 - 20:00<br>
+            <strong>Sábados:</strong> 9:00 - 14:00
+          </p>
+        </div>
+        
+        <div class="info-banner-item animate-on-scroll">
+          <div class="info-banner-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3>¿Dónde nos encontrás?</h3>
+          <p>
+            <strong>Av. Rivadavia</strong><br>
+            <strong>Laprida</strong><br>
+            Córdoba Capital, Argentina
+          </p>
+        </div>
+        
+        <div class="info-banner-item animate-on-scroll">
+          <div class="info-banner-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+            </svg>
+          </div>
+          <h3>Métodos de Pago</h3>
+          <p>
+            <strong>Mercado Pago</strong><br>
+            <strong>Visa</strong> | <strong>Mastercard</strong><br>
+            Efectivo y Transferencia
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Methods Section -->
+  <section class="payment-methods">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-tag">Medios de Pago</span>
+        <h2 class="section-title">Facilidades para Vos</h2>
+        <p class="section-subtitle">
+          Aceptamos los métodos de pago más populares para tu comodidad.
+        </p>
+      </div>
+      
+      <div class="payment-grid animate-on-scroll">
+        <div class="payment-item">
+          <div class="payment-icon">
+            <svg viewBox="0 0 100 50" fill="none">
+              <rect width="100" height="50" rx="8" fill="#fff"/>
+              <text x="50" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#2D6A4F">Mercado Pago</text>
+            </svg>
+          </div>
+          <span>Mercado Pago</span>
+        </div>
+        
+        <div class="payment-item">
+          <div class="payment-icon">
+            <svg viewBox="0 0 100 50" fill="none">
+              <rect width="100" height="50" rx="8" fill="#1A1F71"/>
+              <text x="50" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">VISA</text>
+            </svg>
+          </div>
+          <span>Visa</span>
+        </div>
+        
+        <div class="payment-item">
+          <div class="payment-icon">
+            <svg viewBox="0 0 100 50" fill="none">
+              <rect width="100" height="50" rx="8" fill="#EB001B"/>
+              <circle cx="35" cy="25" r="15" fill="#EB001B"/>
+              <circle cx="65" cy="25" r="15" fill="#F79E1B"/>
+              <path d="M50 15c3-5 8-7 13-7-5 5-8 12-8 20s3 15 8 20c-5-8-8-15-8-20s3-12 8-20-13 7-13-13z" fill="#FF5F00"/>
+            </svg>
+          </div>
+          <span>Mastercard</span>
+        </div>
+        
+        <div class="payment-item">
+          <div class="payment-icon">
+            <svg viewBox="0 0 100 50" fill="none">
+              <rect width="100" height="50" rx="8" fill="#fff"/>
+              <text x="50" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">Efectivo / Transferencia</text>
+            </svg>
+          </div>
+          <span>Efectivo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Carousel Section -->
+  <section class="quote-carousel-section">
+    <div class="container">
+      <div class="quote-carousel">
+        <div class="quote-slide active">
+          <p class="quote-text">"No es la montaña lo que conquistamos, sino a nosotros mismos."</p>
+          <p class="quote-author">— Edmund Hillary</p>
+        </div>
+        
+        <div class="quote-slide">
+          <p class="quote-text">"En cada paso que das hacia tu montaña, descubres quién realmente eres."</p>
+          <p class="quote-author">— Anónimo</p>
+        </div>
+        
+        <div class="quote-slide">
+          <p class="quote-text">"El trekking no es un destino, es una forma de ver la vida."</p>
+          <p class="quote-author">— TrekHome</p>
+        </div>
+        
+        <div class="quote-slide">
+          <p class="quote-text">"La naturaleza no tiene prisa, y sin embargo todo se logra."</p>
+          <p class="quote-author">— Proverbio Chino</p>
+        </div>
+        
+        <div class="quote-slide">
+          <p class="quote-text">"Cuanto más alto subes, más pequeño te pareces desde abajo."</p>
+          <p class="quote-author">— Anónimo</p>
+        </div>
+      </div>
+      
+      <div class="quote-dots">
+        <button class="quote-dot active" aria-label="Cita 1"></button>
+        <button class="quote-dot" aria-label="Cita 2"></button>
+        <button class="quote-dot" aria-label="Cita 3"></button>
+        <button class="quote-dot" aria-label="Cita 4"></button>
+        <button class="quote-dot" aria-label="Cita 5"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-text" style="color: white;">Trek<span>Home</span></div>
+          <p>
+            Tu tienda de confianza para equipamiento de trekking y outdoor en Córdoba, Argentina. 
+            Más de 9 años acompañando a los amantes de la montaña.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="contactanos.html">Contacto</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Productos</h4>
+          <ul>
+            <li><a href="catalogo.html">Bastones de Trekking</a></li>
+            <li><a href="catalogo.html">Calzado</a></li>
+            <li><a href="catalogo.html">Termos</a></li>
+            <li><a href="catalogo.html">Mochilas</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="tel:+54351XXXXXXXX">351 XXX XXXX</a></li>
+            <li><a href="mailto:info@trekhome.com">info@trekhome.com</a></li>
+            <li>Av. Rivadavia, Córdoba</li>
+            <li>Laprida, Córdoba</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2026 TrekHome. Todos los derechos reservados.</p>
+        <p class="footer-credit">Diseñado por <span>Ag Studio 2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+

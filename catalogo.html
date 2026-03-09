@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de productos de trekking - Bastones, calzado, termos y más en TrekHome Córdoba">
+  <title>Catálogo</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏔️</text></svg>">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M25 5L40 45H10L25 5Z" fill="#2D6A4F"/>
+            <path d="M25 15L35 40H15L25 15Z" fill="#1B4332"/>
+            <circle cx="25" cy="25" r="3" fill="#95D5B2"/>
+          </svg>
+        </div>
+        <span class="logo-text">Trek<span>Home</span></span>
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="catalogo.html" class="nav-link active">Catálogo</a>
+        <a href="contactanos.html" class="nav-link">Contacto</a>
+      </nav>
+      
+      <div class="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <span class="hero-badge">Descubre</span>
+      <h1 class="hero-title">Nuestro Catálogo</h1>
+      <p class="hero-subtitle">Los mejores productos de trekking disponibles en nuestras tiendas</p>
+    </div>
+  </section>
+
+  <!-- Filter Section -->
+  <section class="filter-section">
+    <div class="container">
+      <div class="filter-container">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="text" placeholder="Buscar productos..." id="searchInput">
+        </div>
+        
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="bastones">Bastones</button>
+          <button class="filter-btn" data-filter="calzado">Calzado</button>
+          <button class="filter-btn" data-filter="termos">Termos</button>
+          <button class="filter-btn" data-filter="accesorios">Accesorios</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products-section">
+    <div class="container">
+      <div class="products-grid" id="productsGrid">
+        
+        <!-- Bastones -->
+        <div class="product-card" data-category="bastones">
+          <div class="product-image">
+            <span class="product-badge"> bestseller</span>
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=80" alt="Bastón de Trekking Pro">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Bastones</span>
+            <h3 class="product-name">Bastón Trail Pro</h3>
+            <p class="product-description">Bastón de aluminio ultralivero con sistema de amortiguación. Ajuste rápido telescópico.</p>
+            <span class="product-price">$45.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+        
+        <div class="product-card" data-category="bastones">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=600&q=80" alt="Bastón de Carbono">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Bastones</span>
+            <h3 class="product-name">Bastón Carbono XT</h3>
+            <p class="product-description">Bastón de fibra de carbono ultralivero. Perfecto para senderismo de alta montaña.</p>
+            <span class="product-price">$78.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+        
+        <div class="product-card" data-category="bastones">
+          <div class="product-image">
+            <span class="product-badge">Nuevo</span>
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=80" alt="Bastón Extensible">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Bastones</span>
+            <h3 class="product-name">Alargador Trail Master</h3>
+            <p class="product-description">Sistema de extensión modular para aumentar el alcance. Ideal para terrenos variedos.</p>
+            <span class="product-price">$32.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+
+        <!-- Calzado -->
+        <div class="product-card" data-category="calzado">
+          <div class="product-image">
+            <span class="product-badge">Top Venta</span>
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Zapatillas de Trekking">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Calzado</span>
+            <h3 class="product-name">Trekking Summit Pro</h3>
+            <p class="product-description">Zapatillas impermeables con suela Vibram. Máxima adherencia y comodidad.</p>
+            <span class="product-price">$125.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+        
+        <div class="product-card" data-category="calzado">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&q=80" alt="Zapatillas Trail Running">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Calzado</span>
+            <h3 class="product-name">Trail Runner X</h3>
+            <p class="product-description">Zapatillas ligeras para running en senderos. Excelente respuesta y tracción.</p>
+            <span class="product-price">$98.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+        
+        <div class="product-card" data-category="calzado">
+          <div class="product-image">
+            <span class="product-badge">Descuento</span>
+            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&q=80" alt="Botas de Montaña">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Calzado</span>
+            <h3 class="product-name">Bota Montaña Extreme</h3>
+            <p class="product-description">Botas de cuero resistente con membrana impermeable. Ideal para montañas altas.</p>
+            <span class="product-price">$185.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+
+        <!-- Termos -->
+        <div class="product-card" data-category="termos">
+          <div class="product-image">
+            <span class="product-badge">Premium</span>
+            <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&q=80" alt="Termo Ultra Térmico">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Termos</span>
+            <h3 class="product-name">Termo Ultra 24h</h3>
+            <p class="product-description">Termo de acero inoxidable con tecnología de vacío avanzada. Mantiene temperatura 24hs.</p>
+            <span class="product-price">$42.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+        
+        <div class="product-card" data-category="termos">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=600&q=80" alt="Termo Deportivo">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Termos</span>
+            <h3 class="product-name">Termo Sport 500ml</h3>
+            <p class="product-description">Termo compacto para aventuras diarias. Fácil transporte y gran retención térmica.</p>
+            <span class="product-price">$28.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+        
+        <div class="product-card" data-category="termos">
+          <div class="product-image">
+            <span class="product-badge">Nuevo</span>
+            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&q=80" alt="Sistema de Hidratación">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Termos</span>
+            <h3 class="product-name">Sistema Hidratación 3L</h3>
+            <p class="product-description">Bolsa de agua con tubo aislante. Perfecto para caminatas largas y trekking técnico.</p>
+            <span class="product-price">$55.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+
+        <!-- Accesorios -->
+        <div class="product-card" data-category="accesorios">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" alt="Mochila de Trekking">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Accesorios</span>
+            <h3 class="product-name">Mochila Trek 60L</h3>
+            <p class="product-description">Mochila espaciosa con sistema dorsal ergonómico. Resistente y impermeable.</p>
+            <span class="product-price">$156.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+        
+        <div class="product-card" data-category="accesorios">
+          <div class="product-image">
+            <span class="product-badge"> bestseller</span>
+            <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80" alt="Carpa de Camping">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Accesorios</span>
+            <h3 class="product-name">Carpa Expedition 4</h3>
+            <p class="product-description">Carpa 4 estaciones ultralivera. Resistente a vientos fuertes y lluvia torrencial.</p>
+            <span class="product-price">$320.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+        
+        <div class="product-card" data-category="accesorios">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=600&q=80" alt="Colchoneta de Camping">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Accesorios</span>
+            <h3 class="product-name">Colchoneta Autoinflable</h3>
+            <p class="product-description">Colchoneta ultralivera con espuma de memoria. Comfort máximo en cualquier terreno.</p>
+            <span class="product-price">$85.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="accesorios">
+          <div class="product-image">
+            <span class="product-badge">Nuevo</span>
+            <img src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?w=600&q=80" alt="Linterna Fronta">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Accesorios</span>
+            <h3 class="product-name">Linterna LED 500 lum</h3>
+            <p class="product-description">Linterna frontal recargable con sensor de movimiento. Autonomía de 10 horas.</p>
+            <span class="product-price">$38.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+        
+        <div class="product-card" data-category="accesorios">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1527786356703-4b100091cd2c?w=600&q=80" alt="Bolso de Dormir">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Accesorios</span>
+            <h3 class="product-name">Bolso de Dormir -10°C</h3>
+            <p class="product-description">Bolso de dormir sintético de alto rendimiento. Ideal para noches frías en montaña.</p>
+            <span class="product-price">$145.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+        
+        <div class="product-card" data-category="accesorios">
+          <div class="product-image">
+            <span class="product-badge">Top Venta</span>
+            <img src="https://images.unsplash.com/photo-1623941007575-7b7e1f99e820?w=600&q=80" alt="Mapa y Brújula">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Accesorios</span>
+            <h3 class="product-name">Kit Navegación Pro</h3>
+            <p class="product-description">Brújula profesional + mapa de trekking regional. Esencial para expediciones.</p>
+            <span class="product-price">$32.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+        
+        <div class="product-card" data-category="accesorios">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1584681600338-782497565d2c?w=600&q=80" alt="Set de Primeros Auxilios">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Accesorios</span>
+            <h3 class="product-name">Kit Primeros Auxilios</h3>
+            <p class="product-description">Kit completo de primeros auxilios para expediciones. Todo lo necesario por seguridad.</p>
+            <span class="product-price">$25.000</span>
+            <a href="contactanos.html" class="product-cta">Consultar Disponibilidad</a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-text" style="color: white;">Trek<span>Home</span></div>
+          <p>
+            Tu tienda de confianza para equipamiento de trekking y outdoor en Córdoba, Argentina. 
+            Más de 9 años acompañando a los amantes de la montaña.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="contactanos.html">Contacto</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Productos</h4>
+          <ul>
+            <li><a href="catalogo.html">Bastones de Trekking</a></li>
+            <li><a href="catalogo.html">Calzado</a></li>
+            <li><a href="catalogo.html">Termos</a></li>
+            <li><a href="catalogo.html">Mochilas</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="tel:+54351XXXXXXXX">351 XXX XXXX</a></li>
+            <li><a href="mailto:info@trekhome.com">info@trekhome.com</a></li>
+            <li>Av. Rivadavia, Córdoba</li>
+            <li>Laprida, Córdoba</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2024 TrekHome. Todos los derechos reservados.</p>
+        <p class="footer-credit">Diseñado por <span>Ag Studio 2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+

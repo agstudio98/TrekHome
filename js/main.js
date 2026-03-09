@@ -1,403 +1,303 @@
-// ========================================
-// TechZol - Main JavaScript
-// ========================================
+/**
+ * TrekHome - Main JavaScript
+ * Ag Studio 2026
+ */
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize all components
-    initCustomCursor();
-    initNavbar();
-    initCarousel();
-    initProductFilters();
-    initContactForm();
-    initAnimations();
+  // Initialize all components
+  initHeader();
+  initHeroCarousel();
+  initQuoteCarousel();
+  initAnimations();
+  initProductFilter();
+  initMobileMenu();
 });
 
-// ========================================
-// Custom Cursor
-// ========================================
-function initCustomCursor() {
-    const cursor = document.createElement('div');
-    cursor.className = 'cursor';
-    document.body.appendChild(cursor);
-    
-    const cursorDot = document.createElement('div');
-    cursorDot.className = 'cursor-dot';
-    document.body.appendChild(cursorDot);
-    
-    const cursorWave = document.createElement('div');
-    cursorWave.className = 'cursor-wave';
-    document.body.appendChild(cursorWave);
-    
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-    let dotX = 0, dotY = 0;
-    
-    document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        
-        // Update cursor wave position
-        cursorWave.style.left = mouseX + 'px';
-        cursorWave.style.top = mouseY + 'px';
+/**
+ * Header Scroll Effect
+ */
+function initHeader() {
+  const header = document.querySelector('.header');
+  
+  if (header) {
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
     });
-    
-    // Smooth cursor movement
-    function animate() {
-        // Cursor follows mouse with delay
-        cursorX += (mouseX - cursorX) * 0.15;
-        cursorY += (mouseY - cursorY) * 0.15;
-        
-        // Dot follows immediately
-        dotX += (mouseX - dotX) * 0.5;
-        dotY += (mouseY - dotY) * 0.5;
-        
-        cursor.style.left = cursorX + 'px';
-        cursor.style.top = cursorY + 'px';
-        cursor.style.transform = 'translate(-50%, -50%)';
-        
-        cursorDot.style.left = dotX + 'px';
-        cursorDot.style.top = dotY + 'px';
-        cursorDot.style.transform = 'translate(-50%, -50%)';
-        
-        requestAnimationFrame(animate);
-    }
-    animate();
-    
-    // Hover effects on interactive elements
-    const hoverElements = document.querySelectorAll('a, button, .product-card, .service-card, .location-card, .filter-btn, input, textarea');
-    
-    hoverElements.forEach(el => {
-        el.addEventListener('mouseenter', () => {
-            cursor.classList.add('hover');
-        });
-        el.addEventListener('mouseleave', () => {
-            cursor.classList.remove('hover');
-        });
-    });
-    
-    // Hide cursor when leaving window
-    document.addEventListener('mouseleave', () => {
-        cursor.style.display = 'none';
-        cursorDot.style.display = 'none';
-        cursorWave.style.display = 'none';
-    });
-    
-    document.addEventListener('mouseenter', () => {
-        cursor.style.display = 'block';
-        cursorDot.style.display = 'block';
-        cursorWave.style.display = 'block';
-    });
+  }
 }
 
-// ========================================
-// Navigation
-// ========================================
-function initNavbar() {
-    const navbar = document.querySelector('.navbar');
-    const hamburger = document.querySelector('.hamburger');
-    const navMenu = document.querySelector('.nav-menu');
+/**
+ * Hero Carousel
+ */
+function initHeroCarousel() {
+  const slides = document.querySelectorAll('.hero-slide');
+  const indicators = document.querySelectorAll('.indicator');
+  
+  if (slides.length === 0) return;
+  
+  let currentSlide = 0;
+  let slideInterval;
+  const slideDelay = 5000;
+  
+  function showSlide(index) {
+    // Remove active class from all slides
+    slides.forEach(slide => slide.classList.remove('active'));
+    indicators.forEach(indicator => indicator.classList.remove('active'));
     
-    // Scroll effect
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
-    
-    // Mobile menu toggle
-    if (hamburger) {
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
+    // Add active class to current slide
+    slides[index].classList.add('active');
+    if (indicators[index]) {
+      indicators[index].classList.add('active');
     }
     
-    // Close menu on link click
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-        });
+    currentSlide = index;
+  }
+  
+  function nextSlide() {
+    const next = (currentSlide + 1) % slides.length;
+    showSlide(next);
+  }
+  
+  function startAutoSlide() {
+    slideInterval = setInterval(nextSlide, slideDelay);
+  }
+  
+  function stopAutoSlide() {
+    clearInterval(slideInterval);
+  }
+  
+  // Add click events to indicators
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', function() {
+      stopAutoSlide();
+      showSlide(index);
+      startAutoSlide();
     });
+  });
+  
+  // Start automatic carousel
+  startAutoSlide();
+  
+  // Pause on hover
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    hero.addEventListener('mouseenter', stopAutoSlide);
+    hero.addEventListener('mouseleave', startAutoSlide);
+  }
 }
 
-// ========================================
-// Carousel
-// ========================================
-function initCarousel() {
-    const carousel = document.querySelector('.carousel');
-    if (!carousel) return;
+/**
+ * Quote Carousel (Automatic with slogans)
+ */
+function initQuoteCarousel() {
+  const slides = document.querySelectorAll('.quote-slide');
+  const dots = document.querySelectorAll('.quote-dot');
+  
+  if (slides.length === 0) return;
+  
+  let currentSlide = 0;
+  let quoteInterval;
+  const quoteDelay = 6000;
+  
+  function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
     
-    const track = carousel.querySelector('.carousel-track');
-    const slides = carousel.querySelectorAll('.carousel-slide');
-    const dots = carousel.querySelectorAll('.carousel-dot');
-    const prevBtn = carousel.querySelector('.carousel-arrow.prev');
-    const nextBtn = carousel.querySelector('.carousel-arrow.next');
-    
-    let currentSlide = 0;
-    const totalSlides = slides.length;
-    let autoplayInterval;
-    
-    function goToSlide(index) {
-        if (index < 0) {
-            index = totalSlides - 1;
-        } else if (index >= totalSlides) {
-            index = 0;
-        }
-        
-        currentSlide = index;
-        track.style.transform = `translateX(-${currentSlide * 100}%)`;
-        
-        dots.forEach((dot, i) => {
-            dot.classList.toggle('active', i === currentSlide);
-        });
+    slides[index].classList.add('active');
+    if (dots[index]) {
+      dots[index].classList.add('active');
     }
     
-    function nextSlide() {
-        goToSlide(currentSlide + 1);
-    }
-    
-    function prevSlide() {
-        goToSlide(currentSlide - 1);
-    }
-    
-    function startAutoplay() {
-        autoplayInterval = setInterval(nextSlide, 5000);
-    }
-    
-    function stopAutoplay() {
-        clearInterval(autoplayInterval);
-    }
-    
-    // Dot navigation
-    dots.forEach((dot, index) => {
-        dot.addEventListener('click', () => {
-            goToSlide(index);
-            stopAutoplay();
-            startAutoplay();
-        });
+    currentSlide = index;
+  }
+  
+  function nextSlide() {
+    const next = (currentSlide + 1) % slides.length;
+    showSlide(next);
+  }
+  
+  function startQuoteCarousel() {
+    quoteInterval = setInterval(nextSlide, quoteDelay);
+  }
+  
+  // Click events for dots
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', function() {
+      clearInterval(quoteInterval);
+      showSlide(index);
+      startQuoteCarousel();
     });
-    
-    // Arrow navigation
-    if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-            prevSlide();
-            stopAutoplay();
-            startAutoplay();
-        });
-    }
-    
-    if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-            nextSlide();
-            stopAutoplay();
-            startAutoplay();
-        });
-    }
-    
-    // Pause on hover
-    carousel.addEventListener('mouseenter', stopAutoplay);
-    carousel.addEventListener('mouseleave', startAutoplay);
-    
-    // Start autoplay
-    startAutoplay();
+  });
+  
+  startQuoteCarousel();
 }
 
-// ========================================
-// Product Filters (Catalogo Page)
-// ========================================
-function initProductFilters() {
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const searchInput = document.querySelector('.search-box input');
-    const products = document.querySelectorAll('.product-card');
-    
-    if (filterBtns.length === 0) return;
-    
-    let currentCategory = 'all';
-    let searchTerm = '';
-    
-    function filterProducts() {
-        products.forEach(product => {
-            const category = product.dataset.category;
-            const name = product.querySelector('.product-name').textContent.toLowerCase();
-            
-            const matchesCategory = currentCategory === 'all' || category === currentCategory;
-            const matchesSearch = name.includes(searchTerm);
-            
-            if (matchesCategory && matchesSearch) {
-                product.style.display = 'block';
-                product.style.animation = 'fadeIn 0.5s ease';
-            } else {
-                product.style.display = 'none';
-            }
-        });
-        
-        // Show/hide no products message
-        const visibleProducts = Array.from(products).filter(p => p.style.display !== 'none');
-        const noProductsMsg = document.querySelector('.no-products');
-        
-        if (noProductsMsg) {
-            noProductsMsg.style.display = visibleProducts.length === 0 ? 'block' : 'none';
-        }
-    }
-    
-    // Category filter buttons
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            currentCategory = btn.dataset.category;
-            filterProducts();
-        });
-    });
-    
-    // Search input
-    if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-            searchTerm = e.target.value.toLowerCase();
-            filterProducts();
-        });
-    }
-}
-
-// ========================================
-// Contact Form
-// ========================================
-function initContactForm() {
-    const form = document.getElementById('contactForm');
-    if (!form) return;
-    
-    const submitBtn = form.querySelector('.btn-submit');
-    const formMessage = form.querySelector('.form-message');
-    
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        // Get form values
-        const name = form.querySelector('#name').value.trim();
-        const email = form.querySelector('#email').value.trim();
-        const phone = form.querySelector('#phone').value.trim();
-        const message = form.querySelector('#message').value.trim();
-        
-        // Validate
-        if (!name || !email || !message) {
-            showMessage('Por favor, complete todos los campos requeridos.', 'error');
-            return;
-        }
-        
-        if (!isValidEmail(email)) {
-            showMessage('Por favor, ingrese un correo electrónico válido.', 'error');
-            return;
-        }
-        
-        // Show loading state
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Enviando...';
-        
-        // Simulate form submission (in production, use EmailJS or backend)
-        try {
-            await simulateEmailSend({ name, email, phone, message });
-            showMessage('¡Mensaje enviado exitosamente! Nos pondremos en contacto pronto.', 'success');
-            form.reset();
-        } catch (error) {
-            showMessage('Hubo un error al enviar el mensaje. Por favor, intente de nuevo.', 'error');
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Enviar Mensaje';
-        }
-    });
-    
-    function showMessage(text, type) {
-        formMessage.textContent = text;
-        formMessage.className = 'form-message ' + type;
-        
-        // Auto hide after 5 seconds
-        setTimeout(() => {
-            formMessage.className = 'form-message';
-        }, 5000);
-    }
-    
-    function isValidEmail(email) {
-        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return re.test(email);
-    }
-    
-    async function simulateEmailSend(data) {
-        // Simulate API call delay
-        return new Promise((resolve) => {
-            setTimeout(() => {
-                console.log('Email data:', data);
-                // In production, integrate with EmailJS:
-                // emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', form)
-                resolve({ success: true });
-            }, 1500);
-        });
-    }
-}
-
-// ========================================
-// Animations
-// ========================================
+/**
+ * Scroll Animations
+ */
 function initAnimations() {
-    // Intersection Observer for scroll animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-in');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-    
-    // Observe elements with animation class
-    document.querySelectorAll('.service-card, .location-card, .product-card, .quality-section').forEach(el => {
-        observer.observe(el);
+  const animatedElements = document.querySelectorAll('.animate-on-scroll');
+  
+  if (animatedElements.length === 0) return;
+  
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.1
+  };
+  
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animated');
+        observer.unobserve(entry.target);
+      }
     });
+  }, observerOptions);
+  
+  animatedElements.forEach(element => {
+    observer.observe(element);
+  });
+  
+  // Add staggered animation delay to children
+  const staggerContainers = document.querySelectorAll('[data-stagger]');
+  staggerContainers.forEach(container => {
+    const children = container.querySelectorAll('.animate-on-scroll');
+    children.forEach((child, index) => {
+      child.style.transitionDelay = `${index * 0.1}s`;
+    });
+  });
 }
 
-// Add fadeIn animation
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes fadeIn {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
+/**
+ * Product Filter
+ */
+function initProductFilter() {
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const products = document.querySelectorAll('.product-card');
+  const searchInput = document.querySelector('.search-box input');
+  
+  if (filterButtons.length === 0 || products.length === 0) return;
+  
+  // Filter by category
+  filterButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      // Update active button
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      this.classList.add('active');
+      
+      const category = this.dataset.filter;
+      
+      // Filter products
+      products.forEach(product => {
+        const productCategory = product.dataset.category;
+        
+        if (category === 'all' || productCategory === category) {
+          product.style.display = 'block';
+          setTimeout(() => {
+            product.style.opacity = '1';
+            product.style.transform = 'scale(1)';
+          }, 50);
+        } else {
+          product.style.opacity = '0';
+          product.style.transform = 'scale(0.9)';
+          setTimeout(() => {
+            product.style.display = 'none';
+          }, 300);
         }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-    
-    .animate-in {
-        animation: fadeIn 0.6s ease forwards;
-    }
-`;
-document.head.appendChild(style);
-
-// ========================================
-// Smooth Scroll for Navigation Links
-// ========================================
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        const href = this.getAttribute('href');
-        if (href !== '#') {
-            e.preventDefault();
-            const target = document.querySelector(href);
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        }
+      });
     });
+  });
+  
+  // Search functionality
+  if (searchInput) {
+    searchInput.addEventListener('input', function() {
+      const searchTerm = this.value.toLowerCase().trim();
+      
+      products.forEach(product => {
+        const name = product.querySelector('.product-name').textContent.toLowerCase();
+        const description = product.querySelector('.product-description').textContent.toLowerCase();
+        const category = product.dataset.category.toLowerCase();
+        
+        if (name.includes(searchTerm) || description.includes(searchTerm) || category.includes(searchTerm)) {
+          product.style.display = 'block';
+          setTimeout(() => {
+            product.style.opacity = '1';
+            product.style.transform = 'scale(1)';
+          }, 50);
+        } else {
+          product.style.opacity = '0';
+          product.style.transform = 'scale(0.9)';
+          setTimeout(() => {
+            product.style.display = 'none';
+          }, 300);
+        }
+      });
+    });
+  }
+}
+
+/**
+ * Mobile Menu Toggle
+ */
+function initMobileMenu() {
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navMenu = document.querySelector('.nav-menu');
+  
+  if (!menuToggle || !navMenu) return;
+  
+  menuToggle.addEventListener('click', function() {
+    navMenu.classList.toggle('active');
+    
+    // Animate hamburger
+    const spans = menuToggle.querySelectorAll('span');
+    menuToggle.classList.toggle('active');
+  });
+  
+  // Close menu when clicking a link
+  const navLinks = document.querySelectorAll('.nav-link');
+  navLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      navMenu.classList.remove('active');
+    });
+  });
+}
+
+/**
+ * Smooth Scroll for anchor links
+ */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  });
 });
+
+/**
+ * Navbar active state based on current page
+ */
+function setActiveNavLink() {
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  const navLinks = document.querySelectorAll('.nav-link');
+  
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+      link.classList.add('active');
+    }
+  });
+}
+
+// Run on page load
+setActiveNavLink();
 
